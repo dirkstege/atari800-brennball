@@ -1,0 +1,140 @@
+.setcpu "6502"
+
+STICK0 = $0278
+HPOSP0 = $D000
+RTCLOK = $0014
+PTR    = $CB
+NPLAY  = $06FD
+PMPAGE = $06FF
+
+.segment "CODE"
+
+    pla
+
+    lda RTCLOK
+wait:
+    cmp RTCLOK
+    beq wait
+
+    ldx #0
+    jsr move
+
+    lda NPLAY
+    cmp #2
+    bne finish
+
+    ldx #1
+    jsr move
+
+finish:
+    rts
+
+move:     
+    txa
+    pha
+    lda STICK0,x
+    sta joy
+
+    ; LEFT
+    and #$04
+    bne right
+    lda xpos,x
+    cmp #51
+    bcc right
+    beq right
+    dec xpos,x
+
+right:
+    lda joy
+    and #$08
+    bne vertical
+    lda xpos,x
+    cmp #197
+    bcs vertical
+    inc xpos,x
+
+vertical:
+    lda xpos,x
+    sta HPOSP0,x
+
+    lda ypos,x
+    sta oldy
+
+    ; UP
+    lda joy
+    and #$01
+    bne down
+    lda ypos,x
+    cmp #54
+    bcc down
+    beq down
+    dec ypos,x
+
+down:
+    lda joy
+    and #$02
+    bne redraw
+    lda ypos,x
+    cmp #210
+    bcs redraw
+    inc ypos,x
+
+redraw:
+    lda ypos,x
+    cmp oldy
+    beq done
+
+    stx player
+
+    lda #0
+    sta PTR
+
+    txa
+    clc
+    adc PMPAGE
+    sta PTR+1
+
+    ldy oldy
+    ldx #8
+    lda #0
+
+erase:
+    sta (PTR),y
+    iny
+    dex
+    bne erase
+
+    ldx player
+    ldy ypos,x
+    ldx #0
+
+draw:
+    lda sprite,x
+    sta (PTR),y
+    iny
+    inx
+    cpx #8
+    bne draw
+
+done:
+    pla
+    tax
+    rts
+
+xpos:
+    .byte 88,160
+
+ypos:
+    .byte 140,140
+
+oldy:
+    .byte 140
+
+joy:
+    .byte 15
+
+player:
+    .byte 0
+
+sprite:
+    .byte 24,60,24,126,255,90,36,102
