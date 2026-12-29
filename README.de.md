@@ -5,6 +5,19 @@ Version 1.0.0 RC1 (Testfassung für Atari800 und Originalhardware)
 
 BRENNBALL ist ein Survival-Arcade-Spiel für einen oder zwei Spieler. Weiche den weißen Bällen aus. Pro überlebter Sekunde erhält jeder aktive Spieler einen Punkt. Alle 20 Sekunden erscheint ein neuer Ball, bis maximal 16 Bälle aktiv sind.
 
+
+<p align="center">
+  <img src="screenshot/Brennball%20in%20der%20Retro-Arena.png" width="360" alt="BRENNBALL Cover">
+</p>
+
+## Spielbilder
+
+<p align="center">
+  <img src="screenshot/scrennshot1.png" width="32%" alt="Screenshot 1">
+  <img src="screenshot/scrennshot2.png" width="32%" alt="Screenshot 2">
+  <img src="screenshot/scrennshot3.png" width="32%" alt="Screenshot 3">
+</p>
+
 ## Starten unter Linux Mint
 
 Die Datei `BRENNBALL.XEX` enthält den vollständigen nativen Starter, die Spielroutine und die Titelgrafik. Atari BASIC und eine externe BIN-Datei sind nicht erforderlich.
