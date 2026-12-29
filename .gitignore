@@ -1,0 +1,23 @@
+# Local high scores and game state
+BRENNBAL.HI
+brennbal.hi
+*.state
+*.a8s
+
+# Generated build outputs
+/dist/
+/build/*.o
+/build/movement.bin
+/build/standalone.bin
+__pycache__/
+*.py[cod]
+
+# Local development backups and packages
+/backup/
+BRENNBALL-V*.LST
+BRENNBALL-V*.BIN
+*.tar.gz
+*.zip
+*.swp
+*.swo
+*~
